@@ -1,0 +1,85 @@
+Atividade 04
+<h1><br>Victor Guilherme</br></h1>
+Questão 01
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Retângulo</title>
+</head>
+<body>
+  <h2>Calculadora de Área e Perímetro do Retângulo</h2>
+  <form id="formRetangulo">
+    <label>Base (m):
+      <input type="number" step="0.01" id="base" required>
+    </label><br><br>
+
+    <label>Altura (m):
+      <input type="number" step="0.01" id="altura" required>
+    </label><br><br>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formRetangulo").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Captura os valores da base e altura
+      let base = parseFloat(document.getElementById("base").value);
+      let altura = parseFloat(document.getElementById("altura").value);
+
+      // Calcula área e perímetro
+      let area = base * altura;
+      let perimetro = 2 * (base + altura);
+
+      // Exibe os resultados
+      document.getElementById("resultado").innerHTML = `
+        <h3>Resultados:</h3>
+        <p><strong>Área:</strong> ${area.toFixed(2)} m²</p>
+        <p><strong>Perímetro:</strong> ${perimetro.toFixed(2)} m</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 02
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Comparação de Idades</title>
+</head>
+<body>
+  <h2>Comparar Idades</h2>
+  <form id="formIdades">
+    <label>Idade da primeira pessoa:
+      <input type="number" id="idade1" required>
+    </label><br><br>
+
+    <label>Idade da segunda pessoa:
+      <input type="number" id="idade2" required>
+    </label><br><br>
+
+    <button type="submit">Comparar</button>
+  </form>
+
+  <script>
+    document.getElementById("formIdades").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis
+      let idade1 = parseInt(document.getElementById("idade1").value);
+      let idade2 = parseInt(document.getElementById("idade2").value);
+
+      // Comparação
+      let primeiraMaisVelha = idade1 > idade2;
+
+      // Exibição no console
+      console.log("A primeira pessoa é mais velha: " + primeiraMaisVelha);
+    });
+  </script>
+</body>
+</html>
